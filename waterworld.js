@@ -4,6 +4,40 @@ const TYPE_POISON = 2;
 var randf = function(lo,hi) { return Math.random() * (hi-lo) + lo; }
 var randi = function(lo,hi) { return Math.floor(randf(lo,hi)); }
 
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+function playBeep (type) {
+  if(!window.wwSound) {
+    return;
+  }
+
+  let freq = 200;
+  let duration = 0.6;
+  if(type == TYPE_APPLE) {
+    freq = 800;
+    duration = 0.1;
+  }
+  console.log("playBeep", freq, duration);
+  try {
+    const oscillator = audioCtx.createOscillator();
+    const gainNode = audioCtx.createGain();
+
+    oscillator.type = 'sine';
+    oscillator.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+    gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+    gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+
+    oscillator.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+
+    oscillator.start();
+    oscillator.stop(audioCtx.currentTime + duration);
+  } catch (e) {
+    console.error("Audio error: ", e);
+  }
+}
+
 const movingAverage = function(windowSize=10) {
   var values = [];
   var sum = 0;
@@ -179,11 +213,7 @@ World.prototype = {
     return minres;
   },
   beep: function(type) {
-    if(type == TYPE_APPLE) {
-      console.log("APPLE", type);
-    } else {
-      console.log("POISON", type);
-    }
+    playBeep(type);
   },
   tick: function() {
     // tick the environment
@@ -327,7 +357,7 @@ World.prototype = {
       }
       this.items = nt; // swap
     }
-    if(this.items.length < 50 && this.clock % 10 === 0 && randf(0,1)<0.25) {
+    if(this.items.length < 50 && this.clock % 10 === 0 && randf(0,1)<0.5) {
       var newitx = randf(20, this.W-20);
       var newity = randf(20, this.H-20);
       var newitt = randi(1, 3); // food or poison (1 and 2)

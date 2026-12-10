@@ -87,6 +87,7 @@ function tick() {
   draw();
   updateStats();
   
+  /*
   flott += 1;
   for(i=0; i<w.agents.length; i++) {
     var rew = w.agents[i].last_reward;
@@ -103,6 +104,7 @@ function tick() {
   if(flott === 50) {
     flott = 0;
   }
+    */
 
   var agent = w.agents[0];
   if(typeof agent.expi !== 'undefined') {
@@ -115,6 +117,7 @@ function tick() {
 
 var simspeed = 2;
 function goveryfast() {
+  window.wwSound = false;
   window.clearInterval(current_interval_id);
   current_interval_id = setInterval(tick, 0);
   skipdraw = true;
@@ -122,17 +125,20 @@ function goveryfast() {
 }
 function gofast() {
   window.clearInterval(current_interval_id);
+  window.wwSound = false;
   current_interval_id = setInterval(tick, 0);
   skipdraw = true;
   simspeed = 2;
 }
 function gonormal() {
+  window.wwSound = true;
   window.clearInterval(current_interval_id);
   current_interval_id = setInterval(tick, 30);
   skipdraw = false;
   simspeed = 1;
 }
 function goslow() {
+  window.wwSound = true;
   window.clearInterval(current_interval_id);
   current_interval_id = setInterval(tick, 200);
   skipdraw = false;
