@@ -5,6 +5,10 @@ var humanControls = false;
 const avgRatio = movingAverage(50);
 var agentLoaded = false;
 
+const blackColor = "rgb(0,0,0)";
+const appleColor = "rgb(150,255,150)";
+const poisonColor = "rgb(255, 150, 150)";
+
 // Draw everything
 function draw() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -12,7 +16,7 @@ function draw() {
   var agents = w.agents;
   
   // draw walls in environment
-  ctx.strokeStyle = "rgb(0,0,0)";
+  ctx.strokeStyle = blackColor;
   ctx.beginPath();
   for(var i=0,n=w.walls.length;i<n;i++) {
     var q = w.walls[i];
@@ -25,7 +29,7 @@ function draw() {
   // color agent based on reward it is experiencing at the moment
   var r = 0;
   ctx.fillStyle = "rgb(" + r + ", 150, 150)";
-  ctx.strokeStyle = "rgb(0,0,0)";
+  ctx.strokeStyle = blackColor;
   for(var i=0,n=agents.length;i<n;i++) {
     var a = agents[i];
     
@@ -42,8 +46,8 @@ function draw() {
       if(e.sensed_type === -1 || e.sensed_type === 0) {
         ctx.strokeStyle = "rgb(200,200,200)"; // wall or nothing
       }
-      if(e.sensed_type === 1) { ctx.strokeStyle = "rgb(150,255,150)"; } // apples
-      if(e.sensed_type === 2) { ctx.strokeStyle = "rgb(255,150,150)"; } // poison
+      if(e.sensed_type === 1) { ctx.strokeStyle = appleColor; } // apples
+      if(e.sensed_type === 2) { ctx.strokeStyle = poisonColor; } // poison
       ctx.beginPath();
       ctx.moveTo(a.op.x, a.op.y);
       ctx.lineTo(a.op.x + sr * Math.sin(a.oangle + e.angle),
@@ -53,12 +57,12 @@ function draw() {
   }
   
   // draw items
-  ctx.strokeStyle = "rgb(0,0,0)";
+  ctx.strokeStyle = blackColor;
   if(!agentView) {
     for(var i=0,n=w.items.length;i<n;i++) {
       var it = w.items[i];
-      if(it.type === 1) ctx.fillStyle = "rgb(150, 255, 150)";
-      if(it.type === 2) ctx.fillStyle = "rgb(255, 150, 150)";
+      if(it.type === 1) ctx.fillStyle = appleColor;
+      if(it.type === 2) ctx.fillStyle = poisonColor;
       ctx.beginPath();
       ctx.arc(it.p.x, it.p.y, it.rad, 0, Math.PI*2, true);
       ctx.fill();
@@ -107,62 +111,6 @@ function tick() {
   if(typeof agent.tderror !== 'undefined') {
     $("#tde").html(agent.tderror.toFixed(3));
   }
-}
-
-// flot stuff
-var nflot = 1000;
-function initFlot() {
-  var container = $("#flotreward");
-  var res = getFlotRewards(0);
-  var res1 = getFlotRewards(1);
-  series = [{
-    data: res,
-    lines: {fill: true}
-  }, {
-    data: res1,
-    lines: {fill: true}
-  }];
-  var plot = $.plot(container, series, {
-    grid: {
-      borderWidth: 1,
-      minBorderMargin: 20,
-      labelMargin: 10,
-      backgroundColor: {
-        colors: ["#FFF", "#e4f4f4"]
-      },
-      margin: {
-        top: 10,
-        bottom: 10,
-        left: 10,
-      }
-    },
-    xaxis: {
-      min: 0,
-      max: nflot
-    },
-    yaxis: {
-      min: -0.1,
-      max: 0.1
-    }
-  });
-  setInterval(function(){
-    for(var i=0; i<w.agents.length; i++) {
-      series[i].data = getFlotRewards(i);
-    }
-    plot.setData(series);
-    plot.draw();
-  }, 100);
-}
-function getFlotRewards(agentId) {
-  // zip rewards into flot data
-  var res = [];
-  if(agentId >= w.agents.length || !smooth_reward_history[agentId]) {
-    return res;
-  }
-  for(var i=0,n=smooth_reward_history[agentId].length;i<n;i++) {
-    res.push([i, smooth_reward_history[agentId][i]]);
-  }
-  return res;
 }
 
 var simspeed = 2;
@@ -296,7 +244,6 @@ function start() {
   $("#eps").html(w.agents[0].brain.epsilon.toFixed(2));
   $("#slider").slider('value', w.agents[0].brain.epsilon);
   
-  initFlot();
   gonormal();
 
   // render markdown
