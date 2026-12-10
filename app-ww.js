@@ -9,8 +9,9 @@ const blackColor = "rgb(0,0,0)";
 const appleColor = "rgb(150,255,150)";
 const poisonColor = "rgb(255, 150, 150)";
 
-// Draw everything
 function draw() {
+  agentView = window.ww.skipdraw ;
+
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.lineWidth = 1;
   var agents = w.agents;
@@ -117,31 +118,31 @@ function tick() {
 
 var simspeed = 2;
 function goveryfast() {
-  window.wwSound = false;
+  window.ww.sound = false;
   window.clearInterval(current_interval_id);
   current_interval_id = setInterval(tick, 0);
-  skipdraw = true;
+  window.ww.skipdraw = true;
   simspeed = 3;
 }
 function gofast() {
+  window.ww.sound = false;
   window.clearInterval(current_interval_id);
-  window.wwSound = false;
   current_interval_id = setInterval(tick, 0);
-  skipdraw = true;
+  window.ww.skipdraw = true;
   simspeed = 2;
 }
 function gonormal() {
-  window.wwSound = true;
+  window.ww.sound = true;
   window.clearInterval(current_interval_id);
   current_interval_id = setInterval(tick, 30);
-  skipdraw = false;
+  window.ww.skipdraw = false;
   simspeed = 1;
 }
 function goslow() {
-  window.wwSound = true;
+  window.ww.sound = true;
   window.clearInterval(current_interval_id);
   current_interval_id = setInterval(tick, 200);
-  skipdraw = false;
+  window.ww.skipdraw = false;
   simspeed = 0;
 }
 
@@ -177,7 +178,6 @@ function toggleAgentView() {
 
 var w; // global world object
 var current_interval_id;
-var skipdraw = false;
 function start() {
   avgRatio.reset();
   canvas = document.getElementById("canvas");

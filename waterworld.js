@@ -6,8 +6,12 @@ var randi = function(lo,hi) { return Math.floor(randf(lo,hi)); }
 
 const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
+if(!window.ww) {
+  window.ww = {};
+}
+
 function playBeep (type) {
-  if(!window.wwSound) {
+  if(!window.ww.sound) {
     return;
   }
 
@@ -17,7 +21,6 @@ function playBeep (type) {
     freq = 800;
     duration = 0.1;
   }
-  console.log("playBeep", freq, duration);
   try {
     const oscillator = audioCtx.createOscillator();
     const gainNode = audioCtx.createGain();
