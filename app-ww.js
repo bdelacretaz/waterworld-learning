@@ -169,47 +169,6 @@ function toggleAgentView() {
   agentView = !agentView;
 }
 
-var lastKey = null;
-document.onkeydown = function(e) {
-  var event = window.event ? window.event : e;
-  lastKey = event.keyCode
-  if(lastKey == 37 || lastKey == 38 || lastKey == 39 || lastKey == 40) {
-    enableHuman();
-    e.preventDefault();
-    if(lastKey == 37) {
-      humanAction = 0;
-    }
-    if(lastKey == 39) {
-      humanAction = 1;
-    }
-    if(lastKey == 38) {
-      humanAction = 2;
-    }
-    if(lastKey == 40) {
-      humanAction = 3;
-    }
-  }
-};
-
-var humanAction = -1;
-function enableHuman() {
-  if(!humanControls) {
-    humanControls = true;
-    var a = new Agent();
-    a.forward = function() {
-      this.action = humanAction;
-      humanAction = -1;
-    };
-    a.brain = {
-      learn: function(reward) {
-        // Do nothing;
-      }
-    };
-    w.agents.push(a);
-    smooth_reward_history.push([]);
-  }
-}
-
 var w; // global world object
 var current_interval_id;
 var skipdraw = false;
