@@ -1,6 +1,24 @@
 var randf = function(lo,hi) { return Math.random() * (hi-lo) + lo; }
 var randi = function(lo,hi) { return Math.floor(randf(lo,hi)); }
 
+const movingAverage = function(windowSize=10) {
+  var values = [];
+  var sum = 0;
+  return {
+    add: function(val) {
+      values.push(val);
+      sum += val;
+      if (values.length > windowSize) {
+        sum -= values.shift();
+      }
+      return sum / values.length;
+    },
+    get: function() {
+      return values.length === 0 ? 0 : sum / values.length;
+    }
+  };
+};
+
 // A 2D vector utility
 var Vec = function(x, y) {
   this.x = x;
