@@ -6,3 +6,7 @@ This is adapted from Andrew Karpathy's similar
 
 The goal is to explain the basics of machine learning to a non-technical
 audience.
+
+To run the example, run a Web server on this folder 
+(like `python -m http.server` for example)
+and open the / page.
