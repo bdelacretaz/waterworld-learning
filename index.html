@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="utf-8">
-  <title>REINFORCEjs: WaterWorld demo</title>
+  <title>WaterWorld Learning</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- jquery and jqueryui -->
@@ -16,28 +16,26 @@
 
   <!-- flotjs -->
   <script src="external/jquery.flot.min.js"></script>
-
   <!-- environment dynamics and page-specific code -->
   <script src="waterworld.js"></script>
   <script src="app-ww.js"></script>
-  <style type="text/css" src="ww-style.css"></style>
+  <link rel="stylesheet" href="ww-style.css">
 </head>
 
 <body onload="start();">
 
-  <canvas id="canvas" width="700" height="500"></canvas>
-
-  <div>
-    <button class="btn btn-success" onclick="goveryfast()">Rapide</button>
-    <button class="btn btn-success" onclick="gonormal()">Normal</button>
-    <button class="btn btn-primary" onclick="loadAgent()">Charger le modèle</button>
-
-    <div id="apples_and_poison"></div>
-    <div id="brain_info_div"></div>
-    Based on a <a href="https://github.com/karpathy/reinforcejs">REINFORCEjs</a> sample by Andrew Karpathy.
-  </div>
+  <main>
+    <canvas id="canvas" width="700" height="500"></canvas>
+    <div id="controls">
+      <div id="quality"></div>
+      <button class="btn btn-success" onclick="goveryfast()">Rapide</button>
+      <button class="btn btn-success" onclick="gonormal()">Normal</button>
+      <button class="btn btn-primary" onclick="loadAgent()">Charger le modèle</button>
+    </div>
+  </main>
 
   <div style="display:none">
+    <div id="apples_and_poison"></div>
     <div id="flotreward" style="width:800px; height: 400px;"></div>
     <textarea id="agentspec">
     // agent parameter spec to play with (this gets eval()'d on Agent reset)

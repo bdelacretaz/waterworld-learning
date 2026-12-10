@@ -8,6 +8,10 @@ const movingAverage = function(windowSize=10) {
   var values = [];
   var sum = 0;
   return {
+    reset: function() {
+      values = [];
+      sum = 0;
+    },
     add: function(val) {
       values.push(val);
       sum += val;

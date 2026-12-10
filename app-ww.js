@@ -3,6 +3,7 @@ var canvas, ctx;
 var agentView = false;
 var humanControls = false;
 const avgRatio = movingAverage(50);
+var agentLoaded = false;
 
 // Draw everything
 function draw() {
@@ -41,8 +42,8 @@ function draw() {
       if(e.sensed_type === -1 || e.sensed_type === 0) {
         ctx.strokeStyle = "rgb(200,200,200)"; // wall or nothing
       }
-      if(e.sensed_type === 1) { ctx.strokeStyle = "rgb(255,150,150)"; } // apples
-      if(e.sensed_type === 2) { ctx.strokeStyle = "rgb(150,255,150)"; } // poison
+      if(e.sensed_type === 1) { ctx.strokeStyle = "rgb(150,255,150)"; } // apples
+      if(e.sensed_type === 2) { ctx.strokeStyle = "rgb(255,150,150)"; } // poison
       ctx.beginPath();
       ctx.moveTo(a.op.x, a.op.y);
       ctx.lineTo(a.op.x + sr * Math.sin(a.oangle + e.angle),
@@ -56,8 +57,8 @@ function draw() {
   if(!agentView) {
     for(var i=0,n=w.items.length;i<n;i++) {
       var it = w.items[i];
-      if(it.type === 1) ctx.fillStyle = "rgb(255, 150, 150)";
-      if(it.type === 2) ctx.fillStyle = "rgb(150, 255, 150)";
+      if(it.type === 1) ctx.fillStyle = "rgb(150, 255, 150)";
+      if(it.type === 2) ctx.fillStyle = "rgb(255, 150, 150)";
       ctx.beginPath();
       ctx.arc(it.p.x, it.p.y, it.rad, 0, Math.PI*2, true);
       ctx.fill();
@@ -212,6 +213,7 @@ function loadAgent() {
     $("#eps").html(agent.epsilon.toFixed(2));
     // kill learning rate to not learn
     agent.alpha = 0;
+    agentLoaded = true;
   });
 }
 
@@ -264,6 +266,7 @@ var w; // global world object
 var current_interval_id;
 var skipdraw = false;
 function start() {
+  avgRatio.reset();
   canvas = document.getElementById("canvas");
   ctx = canvas.getContext("2d");
   
@@ -316,8 +319,18 @@ function renderJax() {
 }
 
 function updateStats() {
+  const agent = w.agents[0];
+  const ratio = agent.poison == 0 ? 0 : agent.apples / agent.poison;
+  avgRatio.add(ratio);
+  const suffix = agentLoaded ? ' (a)' : '';
+  $('#quality').html(avgRatio.get().toFixed(1) + suffix);
+}
+
+/*
+function unusedUpdateStats() {
   var stats = "<ul>";
   for(var i=0; i<w.agents.length; i++) {
+    const i=0;
     const ratio = w.agents[i].poison == 0 ? 0 : w.agents[i].apples / w.agents[i].poison;
     avgRatio.add(ratio);
     stats += "<li>Player " + (i+1) + ": " + w.agents[i].apples + " apples, " + w.agents[i].poison + " poison (ratio " + avgRatio.get().toFixed(1) + ")</li>";
@@ -325,3 +338,4 @@ function updateStats() {
   stats += "</ul>";
   $("#apples_and_poison").html(stats);
 }
+*/
