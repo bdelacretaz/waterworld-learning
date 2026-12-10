@@ -1,3 +1,6 @@
+const TYPE_APPLE = 1;
+const TYPE_POISON = 2;
+
 var randf = function(lo,hi) { return Math.random() * (hi-lo) + lo; }
 var randi = function(lo,hi) { return Math.floor(randf(lo,hi)); }
 
@@ -171,6 +174,13 @@ World.prototype = {
     
     return minres;
   },
+  beep: function(type) {
+    if(type == TYPE_APPLE) {
+      console.log("APPLE", type);
+    } else {
+      console.log("POISON", type);
+    }
+  },
   tick: function() {
     // tick the environment
     this.clock++;
@@ -275,14 +285,15 @@ World.prototype = {
           var rescheck = false;
           if(!rescheck) { 
             // ding! nom nom nom
-            if(it.type === 1) {
+            if(it.type === TYPE_APPLE) {
               a.digestion_signal += 1.0; // mmm delicious apple
               a.apples++;
             }
-            if(it.type === 2) {
+            if(it.type === TYPE_POISON) {
               a.digestion_signal += -1.0; // ewww poison
               a.poison++;
             }
+            this.beep(it.type);
             it.cleanup_ = true;
             update_items = true;
             break; // break out of loop, item was consumed

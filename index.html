@@ -3,29 +3,13 @@
 
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
   <title>REINFORCEjs: WaterWorld demo</title>
-  <meta name="description" content="">
-  <meta name="author" content="">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- jquery and jqueryui -->
   <script src="https://code.jquery.com/jquery-2.1.3.min.js"></script>
   <link href="external/jquery-ui.min.css" rel="stylesheet">
   <script src="external/jquery-ui.min.js"></script>
-
-  <!-- bootstrap -->
-  <script src="http://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/js/bootstrap.min.js"></script>
-  <link href="http://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap.min.css" rel="stylesheet">
-
-  <!-- d3js -->
-  <script type="text/javascript" src="external/d3.min.js"></script>
-
-  <!-- markdown -->
-  <script type="text/javascript" src="external/marked.js"></script>
-  <script type="text/javascript" src="external/highlight.pack.js"></script>
-  <link rel="stylesheet" href="external/highlight_default.css">
-  <script>hljs.initHighlightingOnLoad();</script>
 
   <!-- rljs -->
   <script type="text/javascript" src="lib/rl.js"></script>
@@ -41,52 +25,34 @@
 
 <body onload="start();">
 
-  <div id="wrap">
+  <canvas id="canvas" width="700" height="500"></canvas>
 
-
-    <canvas id="canvas" width="700" height="500"></canvas>
-  </div>
-
-  <div style="text-align:center;">
-    <!--
-<button class="btn btn-danger" onclick="resetAgent()" style="width:150px;height:50px;margin-bottom:5px;">Reinit agent</button>
-<button class="btn btn-danger" onclick="enableHuman()" style="width:150px;height:50px;margin-bottom:5px;">Start playing (use arrow keys)</button>
-<button class="btn btn-danger" onclick="toggleAgentView()" style="width:150px;height:50px;margin-bottom:5px;">Toggle Agent View</button>
-<button class="btn btn-success" onclick="goslow()" style="width:150px;height:50px;margin-bottom:5px;">Go slow</button>
-  -->
-    <button class="btn btn-success" onclick="goveryfast()"
-      style="width:150px;height:50px;margin-bottom:5px;">V+++</button>
-    <button class="btn btn-success" onclick="gofast()" style="width:150px;height:50px;margin-bottom:5px;">V++e</button>
-    <button class="btn btn-success" onclick="gonormal()"
-      style="width:150px;height:50px;margin-bottom:5px;">Normal</button>
-    <button class="btn btn-primary" onclick="loadAgent()"
-      style="width:200px;height:35px;margin-bottom:5px;margin-right:20px;">Load a Pretrained Agent</button>
-
+  <div>
+    <button class="btn btn-success" onclick="goveryfast()">Rapide</button>
+    <button class="btn btn-success" onclick="gonormal()">Normal</button>
+    <button class="btn btn-primary" onclick="loadAgent()">Charger le modèle</button>
 
     <div id="apples_and_poison"></div>
-
     <div id="brain_info_div"></div>
-
-
-
-    <div id="flotreward" style="width:800px; height: 400px; display:none;"></div>
-
+    Based on a <a href="https://github.com/karpathy/reinforcejs">REINFORCEjs</a> sample by Andrew Karpathy.
   </div>
-  Based on a <a href="https://github.com/karpathy/reinforcejs">REINFORCEjs</a> sample by Andrew Karpathy.
-  <textarea id="agentspec" style="display:none">
-// agent parameter spec to play with (this gets eval()'d on Agent reset)
-var spec = {}
-spec.update = 'qlearn'; // qlearn | sarsa
-spec.gamma = 0.9; // discount factor, [0, 1)
-spec.epsilon = 0.2; // initial epsilon for epsilon-greedy policy, [0, 1)
-spec.alpha = 0.005; // value function learning rate
-spec.experience_add_every = 5; // number of time steps before we add another experience to replay memory
-spec.experience_size = 10000; // size of experience
-spec.learning_steps_per_iteration = 5;
-spec.tderror_clamp = 1.0; // for robustness
-spec.num_hidden_units = 100 // number of neurons in hidden layer
-</textarea>
 
+  <div style="display:none">
+    <div id="flotreward" style="width:800px; height: 400px;"></div>
+    <textarea id="agentspec">
+    // agent parameter spec to play with (this gets eval()'d on Agent reset)
+    var spec = {}
+    spec.update = 'qlearn'; // qlearn | sarsa
+    spec.gamma = 0.9; // discount factor, [0, 1)
+    spec.epsilon = 0.2; // initial epsilon for epsilon-greedy policy, [0, 1)
+    spec.alpha = 0.005; // value function learning rate
+    spec.experience_add_every = 5; // number of time steps before we add another experience to replay memory
+    spec.experience_size = 10000; // size of experience
+    spec.learning_steps_per_iteration = 5;
+    spec.tderror_clamp = 1.0; // for robustness
+    spec.num_hidden_units = 100 // number of neurons in hidden layer
+  </textarea>
+  </div>
 </body>
 
 </html>
