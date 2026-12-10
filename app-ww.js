@@ -3,11 +3,18 @@ var canvas, ctx;
 var agentView = false;
 var humanControls = false;
 const avgRatio = movingAverage(50);
-var agentLoaded = false;
 
 const blackColor = "rgb(0,0,0)";
 const appleColor = "rgb(150,255,150)";
 const poisonColor = "rgb(255, 150, 150)";
+
+function enableButton(id, enabled) {
+  if(enabled) {
+    document.getElementById(id).removeAttribute("disabled");
+  } else {
+    document.getElementById(id).setAttribute("disabled", true);
+  }
+}
 
 function draw() {
   agentView = window.ww.skipdraw ;
@@ -123,13 +130,8 @@ function goveryfast() {
   current_interval_id = setInterval(tick, 0);
   window.ww.skipdraw = true;
   simspeed = 3;
-}
-function gofast() {
-  window.ww.sound = false;
-  window.clearInterval(current_interval_id);
-  current_interval_id = setInterval(tick, 0);
-  window.ww.skipdraw = true;
-  simspeed = 2;
+  enableButton("fastButton", false);
+  enableButton("normalButton", true);
 }
 function gonormal() {
   window.ww.sound = true;
@@ -137,13 +139,8 @@ function gonormal() {
   current_interval_id = setInterval(tick, 30);
   window.ww.skipdraw = false;
   simspeed = 1;
-}
-function goslow() {
-  window.ww.sound = true;
-  window.clearInterval(current_interval_id);
-  current_interval_id = setInterval(tick, 200);
-  window.ww.skipdraw = false;
-  simspeed = 0;
+  enableButton("fastButton", true);
+  enableButton("normalButton", false);
 }
 
 function saveAgent() {
@@ -168,7 +165,7 @@ function loadAgent() {
     $("#eps").html(agent.epsilon.toFixed(2));
     // kill learning rate to not learn
     agent.alpha = 0;
-    agentLoaded = true;
+    enableButton("loadButton", false);
   });
 }
 
@@ -234,8 +231,7 @@ function updateStats() {
   const agent = w.agents[0];
   const ratio = agent.poison == 0 ? 0 : agent.apples / agent.poison;
   avgRatio.add(ratio);
-  const suffix = agentLoaded ? ' (a)' : '';
-  $('#quality').html(avgRatio.get().toFixed(1) + suffix);
+  $('#quality').html(avgRatio.get().toFixed(1));
 }
 
 /*
