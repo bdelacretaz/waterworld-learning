@@ -218,6 +218,28 @@ World.prototype = {
   beep: function(type) {
     playBeep(type);
   },
+  getNewItemType : function() {
+    var counts = {};
+    for(var i=0; i<this.items.length; i++) {
+      var type = this.items[i].type;
+      counts[type] = (counts[type] || 0) + 1;
+    }
+
+    var minType = TYPE_APPLE;
+    var minCount = Infinity;
+
+    // We care about TYPE_APPLE and TYPE_POISON
+    var types = [TYPE_APPLE, TYPE_POISON];
+    for(var i=0; i<types.length; i++) {
+      var type = types[i];
+      var count = counts[type] || 0;
+      if(count < minCount) {
+        minCount = count;
+        minType = type;
+      }
+    }
+    return minType;
+  },
   tick: function() {
     // tick the environment
     this.clock++;
@@ -363,7 +385,7 @@ World.prototype = {
     if(this.items.length < 50 && this.clock % 10 === 0 && randf(0,1)<0.5) {
       var newitx = randf(20, this.W-20);
       var newity = randf(20, this.H-20);
-      var newitt = randi(1, 3); // food or poison (1 and 2)
+      var newitt = this.getNewItemType();
       var newit = new Item(newitx, newity, newitt);
       this.items.push(newit);
     }
