@@ -5,6 +5,7 @@ var humanControls = false;
 const avgRatio = movingAverage(50);
 
 const blackColor = "rgb(0,0,0)";
+const wallColor = "rgb(187, 187, 187)";
 const appleColor = "rgb(150,255,150)";
 const poisonColor = "rgb(255, 150, 150)";
 
@@ -24,7 +25,7 @@ function draw() {
   var agents = w.agents;
   
   // draw walls in environment
-  ctx.strokeStyle = blackColor;
+  ctx.strokeStyle = wallColor;
   ctx.beginPath();
   for(var i=0,n=w.walls.length;i<n;i++) {
     var q = w.walls[i];
