@@ -117,10 +117,10 @@ function tick() {
 
   var agent = w.agents[0];
   if(typeof agent.expi !== 'undefined') {
-    $("#expi").html(agent.expi);
+    document.getElementById("expi").innerHTML = agent.expi;
   }
   if(typeof agent.tderror !== 'undefined') {
-    $("#tde").html(agent.tderror.toFixed(3));
+    document.getElementById("tde").innerHTML = agent.tderror.toFixed(3);
   }
 }
 
@@ -146,28 +146,32 @@ function gonormal() {
 
 function saveAgent() {
   var brain = w.agents[0].brain;
-  $("#mysterybox").fadeIn();
-  $("#mysterybox").val(JSON.stringify(brain.toJSON()));
+  document.getElementById("mysterybox").style.display = "block";
+  document.getElementById("mysterybox").value = JSON.stringify(brain.toJSON());
 }
 
 function resetAgent() {
-  eval($("#agentspec").val())
+  eval(document.getElementById("agentspec").value)
   var brain = new RL.DQNAgent(env, spec);
   w.agents[0].brain = brain;
 }
 
 function loadAgent() {
-  $.getJSON( "agentzoo/wateragent.json", function( data ) {
-    var agent = w.agents[0].brain;
-    agent.fromJSON(data); // corss your fingers...
-    // set epsilon to be much lower for more optimal behavior
-    agent.epsilon = 0.05;
-    $("#slider").slider('value', agent.epsilon);
-    $("#eps").html(agent.epsilon.toFixed(2));
-    // kill learning rate to not learn
-    agent.alpha = 0;
-    enableButton("loadButton", false);
-  });
+  fetch("trained-agents/wateragent.json")
+    .then(response => response.json())
+    .then(data => {
+      var agent = w.agents[0].brain;
+      agent.fromJSON(data); // corss your fingers...
+      // set epsilon to be much lower for more optimal behavior
+      agent.epsilon = 0.05;
+      /*
+      document.getElementById("slider").value = agent.epsilon;
+      document.getElementById("eps").innerHTML = agent.epsilon.toFixed(2);
+      */
+      // kill learning rate to not learn
+      agent.alpha = 0;
+      enableButton("loadButton", false);
+    });
 }
 
 function toggleAgentView() {
@@ -181,7 +185,7 @@ function start() {
   canvas = document.getElementById("canvas");
   ctx = canvas.getContext("2d");
   
-  eval($("#agentspec").val())
+  eval(document.getElementById("agentspec").value)
 
   w = new World();
   w.agents = [];
@@ -194,24 +198,25 @@ function start() {
     smooth_reward_history.push([]);
   }
 
-  $( "#slider" ).slider({
-    min: 0,
-    max: 1,
-    value: w.agents[0].brain.epsilon,
-    step: 0.01,
-    slide: function(event, ui) {
-      w.agents[0].brain.epsilon = ui.value;
-      $("#eps").html(ui.value.toFixed(2));
-    }
-  });
-  $("#eps").html(w.agents[0].brain.epsilon.toFixed(2));
-  $("#slider").slider('value', w.agents[0].brain.epsilon);
+  /*
+  const slider = document.getElementById("slider");
+  slider.min = 0;
+  slider.max = 1;
+  slider.step = 0.01;
+  slider.value = w.agents[0].brain.epsilon;
+  slider.oninput = function() {
+    w.agents[0].brain.epsilon = parseFloat(this.value);
+    document.getElementById("eps").innerHTML = this.value.toFixed(2);
+  };
+  document.getElementById("eps").innerHTML = w.agents[0].brain.epsilon.toFixed(2);
+  slider.value = w.agents[0].brain.epsilon;
+  */
   
   gonormal();
 
   // render markdown
-  $(".md").each(function(){
-    $(this).html(marked($(this).html()));
+  document.querySelectorAll(".md").forEach(function(el){
+    el.innerHTML = marked(el.innerHTML);
   });
   renderJax();
 }
@@ -232,7 +237,7 @@ function updateStats() {
   const agent = w.agents[0];
   const ratio = agent.poison == 0 ? 0 : agent.apples / agent.poison;
   avgRatio.add(ratio);
-  $('#quality').html(avgRatio.get().toFixed(1));
+  document.getElementById('quality').innerHTML = avgRatio.get().toFixed(1);
 }
 
 /*
