@@ -14,10 +14,25 @@ body {
   z-index: 10;
   background: rgba(0, 0, 0, 0.5);
   color: white;
-  padding: 5px 10px;
-  border-radius: 5px;
+  padding: 15px 10px 5px 10px;
   pointer-events: auto;
   font-family: monospace;
+}
+
+#control-handle {
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 3px;
+  cursor: grab;
+}
+
+#control-handle:active {
+  cursor: grabbing;
 }
 
 #controls button {
