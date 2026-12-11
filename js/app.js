@@ -214,7 +214,10 @@ function start() {
   
   gonormal();
 
+  initDraggableControls();
+
   // render markdown
+
   document.querySelectorAll(".md").forEach(function(el){
     el.innerHTML = marked(el.innerHTML);
   });
@@ -238,6 +241,37 @@ function updateStats() {
   const ratio = agent.poison == 0 ? 0 : agent.apples / agent.poison;
   avgRatio.add(ratio);
   document.getElementById('quality').innerHTML = avgRatio.get().toFixed(1);
+}
+
+function initDraggableControls() {
+  const controls = document.getElementById('controls');
+  const handle = document.getElementById('control-handle');
+  let isDragging = false;
+  let offsetX, offsetY;
+
+  handle.addEventListener('mousedown', (e) => {
+    isDragging = true;
+    offsetX = e.clientX - controls.offsetLeft;
+    offsetY = e.clientY - controls.offsetTop;
+    handle.style.cursor = 'grabbing';
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    
+    let x = e.clientX - offsetX;
+    let y = e.clientY - offsetY;
+    
+    controls.style.left = x + 'px';
+    controls.style.top = y + 'px';
+    controls.style.bottom = 'auto';
+    controls.style.right = 'auto';
+  });
+
+  window.addEventListener('mouseup', () => {
+    isDragging = false;
+    handle.style.cursor = 'grab';
+  });
 }
 
 /*
